@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "fetch-ai-agent-university"
+  },
+  "targets": {
+    "fetch-ai-agent-university": {
+      "hosting": {
+        "production": [
+          "fetch-ai-agent-university"
+        ],
+        "staging": [
+          "fetch-ai-agent-university-staging"
+        ]
+      }
+    }
+  }
+}

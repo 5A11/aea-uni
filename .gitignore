@@ -1,0 +1,19 @@
+# Python specific
+*.py[cgo]
+*.egg-info/
+./build/
+dist/
+build/
+.firebase/
+
+# mkdocs documentation
+/site
+
+# IDEs
+.idea/
+
+# Tox files
+.tox
+
+.DS_Store
+*/.DS_Store

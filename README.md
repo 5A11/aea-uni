@@ -26,4 +26,5 @@ Start a live-reloading server:
 mkdocs serve
 ```
 
+<!-- markdown-link-check-disable-next-line -->
 Go to [`http://127.0.0.1:8000/`](http://127.0.0.1:8000/) in your browser.

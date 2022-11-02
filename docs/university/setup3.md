@@ -1,0 +1,117 @@
+In this lesson, you will learn how to set up an environment to use and develop agents.
+
+## System Requirements
+
+The AEA framework can be used on `Windows`, `Ubuntu/Debian` and `MacOS`.
+
+You need <a href="https://www.python.org/downloads/" target="_blank">Python 3.8</a> or higher on your system.
+
+## Setup
+
+1. Create a new working directory. Let's call it `my_aea_projects`. This is where you will create your agent projects. Enter `my_aea_projects`.
+2. Add an empty directory called `packages`. This is a local registry<span style="font-size:11pt;"><sup>&#42;</sup></span> for your agents' components.
+
+<span style="font-size:11pt;">&#42; You will learn more about this in the next unit.</span>
+
+??? tip "Run the following command to create the directory structure:"
+    === "MacOS/Linux"
+        ``` bash
+        mkdir my_aea_projects/ && cd my_aea_projects/ && mkdir packages
+        ```
+    === "Windows"
+        ``` bash
+        mkdir my_aea_projects/ && cd my_aea_projects/ && mkdir packages
+        ```
+
+You should now have the following directory structure:
+
+```bash
+my_aea_projects
+└── packages
+```
+
+### Virtual Environment (optional)
+
+We highly recommend using a virtual environment so that your setup is isolated from the rest of your system. This prevents clashes and ensures consistency across dependencies. 
+
+You can use any common virtual environment manager for Python. In this lesson, we will cover [`pipenv`](https://pypi.org/project/pipenv/) and [`poetry`](https://python-poetry.org/docs/#installation). If you do not have either, install one.
+
+??? tip "To check if you have `pipenv` installed ..."
+    === "MacOS/Linux"
+        ``` bash
+        which pipenv
+        ```
+    === "Windows"
+        ``` bash
+        which pipenv
+        ```
+??? tip "To check if you have `poetry` installed ..."
+    === "MacOS/Linux"
+        ``` bash
+        which poetry
+        ```
+    === "Windows"
+        ``` bash
+        which poetry
+        ```
+
+Once installed, create a new environment in the `my_aea_projects` directory and enter it:
+
+=== "pipenv"
+    ``` bash title="Creating a new pipenv environment and entering it"
+    pipenv --python 3.9 && pipenv shell
+    ```
+=== "poetry"
+    ``` bash title="Creating a new poetry environment and entering it"
+    poetry init -n && poetry shell
+    ```
+
+## Installation
+
+Now install the AEA framework.
+
+=== "bash"
+    ``` bash title="Install the AEA framework in bash:"
+    pip install aea[all]
+    ```
+=== "zsh"
+    ``` bash title="Install the AEA framework in zsh:"
+    pip install 'aea[all]'
+    ```
+
+## Setup author name
+
+AEAs, and the components from which they are built, can be developed by anyone and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author name.  
+
+Set up your author name using the `init` command.
+
+``` bash title="Set up author handle:"
+aea init
+```
+
+This is your unique author name in the AEA ecosystem.
+
+You should see a similar output (with your details instead):
+
+<div class="termy">
+``` console
+Do you have a Registry account? [y/N]: n
+Create a new account on the Registry now:
+Username: fetchai
+Email: hello@fetch.ai
+Password:
+Please make sure that passwords are equal.
+Confirm password:
+    _     _____     _
+   / \   | ____|   / \
+  / _ \  |  _|    / _ \
+ / ___ \ | |___  / ___ \
+/_/   \_\|_____|/_/   \_\
+
+v1.2.2
+
+AEA configurations successfully initialized: {'author': 'fetchai'}
+```
+</div>
+
+Now you are all set to use and develop agents!
