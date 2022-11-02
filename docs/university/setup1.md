@@ -67,6 +67,8 @@ Create a new environment in the `my_aea_projects` directory and enter it:
     ``` bash title="Creating a new poetry environment and entering it"
     poetry init -n && poetry shell
     ```
+??? tip "To exit a virtual environment:"
+    Press `Ctrl + D`    
 
 ## Installation
 

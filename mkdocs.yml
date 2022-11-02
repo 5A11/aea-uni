@@ -30,11 +30,13 @@ theme:
   features:
     - navigation.instant # Fast page loading
     - navigation.tracking # URL automatically updated with the currently active anchor
-#    - navigation.sections # Top level sections will be visible and grouped in sidebar
+    - navigation.sections # Top level sections will be visible and grouped in sidebar
     - navigation.top # Back-to-top button
     - search.suggest # Completion for the searched word (can be accepted with ->).
     - search.highlight # Highlight all occurrences after following a search result link
     - search.share # Show share button for copying deep link to the current search query and result
+    - toc.follow #
+    - toc.integrate
   custom_dir: overrides # Needed for announcements
 
 nav:

@@ -66,6 +66,9 @@ Once installed, create a new environment in the `my_aea_projects` directory and 
     poetry init -n && poetry shell
     ```
 
+??? tip "To exit a virtual environment:"
+    Press `Ctrl + D` 
+
 ## Installation
 
 Now install the AEA framework.

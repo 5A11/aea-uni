@@ -71,6 +71,9 @@ You can use any common virtual environment manager for Python. In this lesson, w
         poetry init -n && poetry shell
         ```
 
+??? tip "To exit a virtual environment:"
+    Press `Ctrl + D` 
+
 ## Install
 
 !!! example "Step 4"

@@ -72,6 +72,9 @@ In this lesson, you will learn how to set up an environment to use and develop a
         poetry init -n && poetry shell
         ```
 
+??? tip "To exit a virtual environment:"
+    Press `Ctrl + D` 
+
 ## Installation
 
 !!! example "Step 4"

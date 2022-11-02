@@ -1,12 +1,6 @@
 name: Docs sanity checks and tests
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+on: pull_request
 
 jobs:
   common_checks:
