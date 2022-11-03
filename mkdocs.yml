@@ -2,12 +2,10 @@ site_name: AEA University
 site_url: https://uni.fetch.ai/
 site_description: Learn everything about AEAs.
 edit_uri: ""
-repo_url: https://github.com/fetchai/aea-uni
+repo_url: ""
 site_author: developer@fetch.ai
 
-copyright: > # Copyright notice in footer + trigger cookie consent settings
-  Copyright &copy; 2018 - 2022 Fetch.ai -
-  <a href="#__consent">Change cookie settings</a>
+copyright: Copyright &copy; 2018 - 2022 Fetch.ai
 
 strict: true
 
@@ -41,13 +39,13 @@ theme:
 
 nav:
   - Welcome to the AEA University: "index.md"
-  - Basics:
-    - Setting up your environment -- I: 'university/setup1.md'
-    - Setting up your environment -- II: 'university/setup2.md'
-    - Setting up your environment - III: 'university/setup3.md'
-    - Setting up your environment - IV: 'university/setup4.md'
-    - Running an agent: 'university/run.md'
-    - Agent project structure: 'university/project.md'
+  - "Unit 1: Basics":
+    - "Lesson 1: Setting up your environment -- I": 'university/setup1.md'
+    - "Lesson 1: Setting up your environment -- II": 'university/setup2.md'
+    - "Lesson 1: Setting up your environment - III": 'university/setup3.md'
+    - "Lesson 1: Setting up your environment - IV": 'university/setup4.md'
+    - "Lesson 2: Running an agent": 'university/run.md'
+    - "Lesson 3: Agent project structure": 'university/project.md'
 
 markdown_extensions:
   - attr_list # Required by images
@@ -74,11 +72,9 @@ markdown_extensions:
 extra_css:  # Required for the Fetchy design style
   - css/style.css
   - css/termynal-fast.css
-  - css/custom.css
 
 extra_javascript:
   - js/termynal-fast.js
-  - js/custom.js
 
 plugins:
   - search # Enables search

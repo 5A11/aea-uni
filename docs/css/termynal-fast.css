@@ -16,7 +16,7 @@
     width: 750px;
     max-width: 100%;
     background: var(--color-bg);
-    color: var(--color-text);
+    color: var(--md-code-fg-color);
     /* font-size: 18px; */
     font-size: 15px;
     /* font-family: 'Fira Mono', Consolas, Menlo, Monaco, 'Courier New', Courier, monospace; */
@@ -44,7 +44,7 @@
 }
 
 [data-termynal]:after {
-    content: 'bash';
+    content: 'terminal';
     position: absolute;
     color: var(--color-text-subtle);
     top: 5px;
@@ -61,7 +61,7 @@ a[data-terminal-control] {
 
 [data-ty] {
     display: block;
-    line-height: 2;
+    line-height: 1.5;
 }
 
 [data-ty]:before {
@@ -69,6 +69,10 @@ a[data-terminal-control] {
     content: '';
     display: inline-block;
     vertical-align: middle;
+}
+
+pre[data-ty]{
+    margin: auto;
 }
 
 [data-ty="input"]:before,

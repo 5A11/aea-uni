@@ -262,3 +262,14 @@ if (document.currentScript.hasAttribute('data-termynal-container')) {
     containers.split('|')
         .forEach(container => new Termynal(container))
 }
+
+//var termynal = new Termynal('#termynal');
+var termynal = new Termynal('#termynal1');
+var termynal = new Termynal('#termynal2');
+var termynal = new Termynal('#termynal3');
+var termynal = new Termynal('#termynal4');
+var termynal = new Termynal('#termynal5');
+var termynal = new Termynal('#termynal6');
+var termynal = new Termynal('#termynal7');
+var termynal = new Termynal('#termynal8');
+var termynal = new Termynal('#termynal9');

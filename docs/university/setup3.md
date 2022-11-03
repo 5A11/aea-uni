@@ -1,10 +1,10 @@
-In this lesson, you will learn how to set up an environment to use and develop agents.
+!!! note "By the end of this lesson:"
+    You will know how to set up an environment to use and develop agents.
 
-## System Requirements
-
-The AEA framework can be used on `Windows`, `Ubuntu/Debian` and `MacOS`.
-
-You need <a href="https://www.python.org/downloads/" target="_blank">Python 3.8</a> or higher on your system.
+!!! Info "System requirements"
+    The AEA framework can be used on `Windows`, `Ubuntu/Debian` and `MacOS`.
+    
+    You need <a href="https://www.python.org/downloads/" target="_blank">Python 3.8</a> or higher on your system.
 
 ## Setup
 
@@ -30,7 +30,7 @@ my_aea_projects
 └── packages
 ```
 
-### Virtual Environment (optional)
+## Virtual Environment (optional)
 
 We highly recommend using a virtual environment so that your setup is isolated from the rest of your system. This prevents clashes and ensures consistency across dependencies. 
 
@@ -55,7 +55,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
         which poetry
         ```
 
-Once installed, create a new environment in the `my_aea_projects` directory and enter it:
+Create a new environment in the `my_aea_projects` directory and enter it:
 
 === "pipenv"
     ``` bash title="Creating a new pipenv environment and entering it"
@@ -74,37 +74,35 @@ Once installed, create a new environment in the `my_aea_projects` directory and 
 Now install the AEA framework.
 
 === "bash"
-    ``` bash title="Install the AEA framework in bash:"
+    ``` bash title="Installing the AEA framework in bash:"
     pip install aea[all]
     ```
 === "zsh"
-    ``` bash title="Install the AEA framework in zsh:"
+    ``` bash title="Installing the AEA framework in zsh:"
     pip install 'aea[all]'
     ```
 
-## Setup author name
+## Set up author handle
 
-AEAs, and the components from which they are built, can be developed by anyone and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author name.  
+AEAs, and the components from which they are built, can be developed by anyone and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author handle.  
 
-Set up your author name using the `init` command.
+Set up your unique author handle using the `init` command.
 
-``` bash title="Set up author handle:"
+``` bash title="Setting up author handle:"
 aea init
 ```
 
-This is your unique author name in the AEA ecosystem.
-
 You should see a similar output (with your details instead):
 
-<div class="termy">
-``` console
-Do you have a Registry account? [y/N]: n
-Create a new account on the Registry now:
-Username: fetchai
-Email: hello@fetch.ai
-Password:
-Please make sure that passwords are equal.
-Confirm password:
+<div id="termynal1" data-termynal data-ty-typeDelay="100" data-ty-lineDelay="700">
+<span data-ty="input" data-ty-prompt="Do you have a Registry account? [y/N]:">n</span>
+<span data-ty>Create a new account on the Registry now:</span>
+<span data-ty="input" data-ty-prompt="Username: ">fetchai</span>
+<span data-ty="input" data-ty-prompt="Email:">hello@fetch.ai</span>
+<span data-ty="input" data-ty-prompt="Password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span data-ty>Please make sure that passwords are equal.</span>
+<span data-ty="input" data-ty-prompt="Confirm password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<pre data-ty>
     _     _____     _
    / \   | ____|   / \
   / _ \  |  _|    / _ \
@@ -114,7 +112,5 @@ Confirm password:
 v1.2.2
 
 AEA configurations successfully initialized: {'author': 'fetchai'}
-```
+</pre>
 </div>
-
-Now you are all set to use and develop agents!

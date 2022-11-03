@@ -1,6 +1,5 @@
-In this lesson, you will learn how to set up an environment to use and develop agents.
-
-## System Requirements
+!!! note "By the end of this lesson:"
+    You will know how to set up an environment to use and develop agents.
 
 !!! Info "System requirements"
     The AEA framework can be used on `Windows`, `Ubuntu/Debian` and `MacOS`.
@@ -33,12 +32,11 @@ In this lesson, you will learn how to set up an environment to use and develop a
     └── packages
     ```
 
-### Virtual Environment (optional)
+## Virtual Environment (optional)
 
 !!! info "Virtual environment"
     We highly recommend using a virtual environment so that your setup is isolated from the rest of your system. This prevents clashes and ensures consistency across dependencies. 
 
-!!! info "pipenv and poetry"
     You can use any common virtual environment manager for Python. In this lesson, we will cover [`pipenv`](https://pypi.org/project/pipenv/) and [`poetry`](https://python-poetry.org/docs/#installation). If you do not have either, install one.
 
 ??? tip "To check if you have `pipenv` installed ..."
@@ -88,32 +86,29 @@ In this lesson, you will learn how to set up an environment to use and develop a
         pip install 'aea[all]'
         ```
 
-## Setup author name
+## Set up author handle
 
 !!! info "Author handle"
     AEAs, and the components from which they are built, can be developed by anyone and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author handle.  
 
 !!! example "Step 5"
-    Set up your author name using the `init` command:
+    Set up your unique author handle using the `init` command:
     
     ``` bash
     aea init
     ```
 
-!!! info "Unique author handle"
-    This is your unique author name in the AEA ecosystem.
-    
 You should see a similar output (with your details instead):
 
-<div class="termy">
-``` console
-Do you have a Registry account? [y/N]: n
-Create a new account on the Registry now:
-Username: fetchai
-Email: hello@fetch.ai
-Password:
-Please make sure that passwords are equal.
-Confirm password:
+<div id="termynal1" data-termynal data-ty-typeDelay="100" data-ty-lineDelay="700">
+<span data-ty="input" data-ty-prompt="Do you have a Registry account? [y/N]:">n</span>
+<span data-ty>Create a new account on the Registry now:</span>
+<span data-ty="input" data-ty-prompt="Username: ">fetchai</span>
+<span data-ty="input" data-ty-prompt="Email:">hello@fetch.ai</span>
+<span data-ty="input" data-ty-prompt="Password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span data-ty>Please make sure that passwords are equal.</span>
+<span data-ty="input" data-ty-prompt="Confirm password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<pre data-ty>
     _     _____     _
    / \   | ____|   / \
   / _ \  |  _|    / _ \
@@ -123,7 +118,5 @@ Confirm password:
 v1.2.2
 
 AEA configurations successfully initialized: {'author': 'fetchai'}
-```
+</pre>
 </div>
-
-Now you are all set to use and develop agents!
