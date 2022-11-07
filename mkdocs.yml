@@ -40,10 +40,7 @@ theme:
 nav:
   - Welcome to the AEA University: "index.md"
   - "Unit 1: Basics":
-    - "Lesson 1: Setting up your environment -- I": 'university/setup1.md'
-    - "Lesson 1: Setting up your environment -- II": 'university/setup2.md'
-    - "Lesson 1: Setting up your environment - III": 'university/setup3.md'
-    - "Lesson 1: Setting up your environment - IV": 'university/setup4.md'
+    - "Lesson 1: Setting up your environment": 'university/setup.md'
     - "Lesson 2: Running an agent": 'university/run.md'
     - "Lesson 3: Agent project structure": 'university/project.md'
 
