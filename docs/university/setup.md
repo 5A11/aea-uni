@@ -23,7 +23,7 @@
         ```
     === "Windows"
         ``` bash
-        mkdir my_aea_projects/ && cd my_aea_projects/ && mkdir packages
+        md my_aea_projects/ && cd my_aea_projects/ && md packages
         ```
 
 You should now have the following directory structure:
@@ -46,7 +46,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
         ```
     === "Windows"
         ``` bash
-        which pipenv
+        where pipenv
         ```
 ??? tip "To check if you have `poetry` installed ..."
     === "MacOS/Linux"
@@ -55,7 +55,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
         ```
     === "Windows"
         ``` bash
-        which poetry
+        where poetry
         ```
 
 !!! example "Step 3"
@@ -77,7 +77,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
 
 !!! example "Step 4"
     Install the AEA framework:
-    === "bash"
+    === "bash/windows"
         ``` bash
         pip install aea[all]
         ```
