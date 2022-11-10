@@ -71,7 +71,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
         ```
 
 ??? tip "To exit a virtual environment:"
-    Press `Ctrl + D` 
+    Press `Ctrl + D`. Try existing the environment and entering again via `pipenv shell` or `poetry shell`.
 
 ## Installation
 
@@ -88,25 +88,20 @@ You can use any common virtual environment manager for Python. In this lesson, w
 
 ## Set up author handle
 
-AEAs, and the components from which they are built, can be developed by anyone and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author handle.  
+AEAs, and the components from which they are built, can be developed by anyone. Create an author handle to be used in any agent and component you create: 
+
+[//]: # (and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author handle.  )
 
 !!! example "Step 5"
-    Set up your unique author handle using the `init` command:
+    Set up your author handle using the `init` command:
     
     ``` bash
     aea init
     ```
 
-You should see a similar output (with your details instead):
-
 <div id="termynal1" data-termynal data-ty-typeDelay="100" data-ty-lineDelay="700">
-<span data-ty="input" data-ty-prompt="Do you have a Registry account? [y/N]:">n</span>
-<span data-ty>Create a new account on the Registry now:</span>
-<span data-ty="input" data-ty-prompt="Username: ">fetchai</span>
-<span data-ty="input" data-ty-prompt="Email:">hello@fetch.ai</span>
-<span data-ty="input" data-ty-prompt="Password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span data-ty>Please make sure that passwords are equal.</span>
-<span data-ty="input" data-ty-prompt="Confirm password:">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span data-ty="input" data-ty-prompt="$">aea init</span>
+<span data-ty="input" data-ty-prompt="Please enter the author handle you would like to use:">fetchai</span>
 <pre data-ty>
     _     _____     _
    / \   | ____|   / \
@@ -114,7 +109,7 @@ You should see a similar output (with your details instead):
  / ___ \ | |___  / ___ \
 /_/   \_\|_____|/_/   \_\
 
-v1.2.2
+v1.2.3
 
 AEA configurations successfully initialized: {'author': 'fetchai'}
 </pre>

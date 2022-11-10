@@ -29,7 +29,7 @@ aea_name
 ```
 
 !!! info "In a general AEA project:"
-    The top level directory has the AEA's name. Below that: 
+    The top level directory has the agent's name. Below that: 
 
     * `aea-config.yaml`: Agent's configuration file
     * File(s) containing the private key(s) of the agent
@@ -42,13 +42,13 @@ aea_name
     You can create new directories where necessary but the core structure must remain the same.
 
 !!! example "Exercise"  
-    Browse the directories and files of the `my_first_aea` you ran in the last lesson and compare it with the above structure.  
+    Browse the directories and files of the `hello_world` agent you ran in the last lesson and compare it with the above structure.  
 
 ## AEA Configuration
 
 The `aea-config.yaml` file is where an AEA can be configured to behave differently.
 
-!!! example "Configure the `my_first_aea`"  
-    Let's configure the `my_first_aea` to print another message on display. Under `my_first_aea`, open `aea-config.yaml` and change the value of "message" to something else. Then run the agent: `aea run`
+!!! example "Configure the `hello_world` agent"  
+    Let's configure the `hello_world` agent to print another message on display. Under `my_first_aea`, open `aea-config.yaml` and change the value of "message" to something else. Then run the agent: `aea run`
 
-You should now see your message printed on the screen.
+You should now see your new message printed on the screen.

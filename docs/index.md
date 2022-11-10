@@ -1,4 +1,6 @@
 
+We will use the terms agent and AEA interchangeably.
+
 ## Legend
 
 !!! info "This is an explanation"
