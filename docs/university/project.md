@@ -49,6 +49,6 @@ aea_name
 The `aea-config.yaml` file is where an AEA can be configured to behave differently.
 
 !!! example "Configure the `hello_world` agent"  
-    Let's configure the `hello_world` agent to print another message on display. Under `my_first_aea`, open `aea-config.yaml` and change the value of "message" to something else. Then run the agent: `aea run`
+    Let's configure the `hello_world` agent to print another message on display. Under `hello_world`, open `aea-config.yaml` and change the value of "message" to something else. Then run the agent: `aea run`
 
 You should now see your new message printed on the screen.
