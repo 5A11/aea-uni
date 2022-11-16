@@ -1,3 +1,4 @@
+# Autonomous Economic Agent (AEA) University
 
 ## Legend
 
