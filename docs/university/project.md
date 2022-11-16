@@ -2,7 +2,7 @@
     You will know the basics of an agent project's file structure and how to configure an agent to behave exactly how you would like it to.
 
 !!! info "Agents are modular"
-    Recall from [Lesson 2](/university/agent) that agents are created from components of varying types, for example, skills, protocols, connections, ...
+    Recall from [Lesson 2](./agent.md) that agents are created from components of varying types, for example, skills, protocols, connections, ...
 
 ## Agent project structure
 
