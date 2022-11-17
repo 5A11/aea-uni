@@ -2,11 +2,11 @@
     You will know the basics of an agent project's file structure and how to configure an agent to behave exactly how you would like it to.
 
 !!! info "Agents are modular"
-    Agents are created from components of varying types, for example, skills, protocols, connections, ...
+    Recall from [Lesson 2](./agent.md) that agents are created from components of varying types, for example, skills, protocols, connections, ...
 
-## File structure
+## Agent project structure
 
-The file structure of an agent is fixed. Below you can see a typical agent project and a brief description of the most important files/directories: 
+Any agent project has a predefined file structure. Below you can see this for a typical agent project along with a brief description of the most important files/directories: 
 
 ```bash 
 aea_name                        
@@ -32,11 +32,11 @@ aea_name
     The top level directory has the agent's name. Below that: 
 
     * `aea-config.yaml`: Agent's configuration file
-    * File(s) containing the private key(s) of the agent
-    * Directories containing the components (e.g. connections, protocols, skills, ...) developed by the agent's author 
+    * File(s) containing the private key(s) of the agent (`fetchai_private_key.txt` in the above example)
+    * Directories (e.g. `connections`, `protocols`, `skills`, ...) containing the components developed by the agent's author 
+    * `vendor` containing the components (e.g. connections, protocols, skills, ...) added from the registry, sorted by author.
     * `.build/` containing build artefacts
     * `.certs/` containing certificates
-    * `vendor` containing the components (e.g. connections, protocols, skills, ...) added from the registry, sorted by author.
 
 ??? tip "New directories"    
     You can create new directories where necessary but the core structure must remain the same.
@@ -49,6 +49,6 @@ aea_name
 The `aea-config.yaml` file is where an AEA can be configured to behave differently.
 
 !!! example "Configure the `hello_world` agent"  
-    Let's configure the `hello_world` agent to print another message on display. Under `my_first_aea`, open `aea-config.yaml` and change the value of "message" to something else. Then run the agent: `aea run`
+    Let's configure the `hello_world` agent to print another message on display. Under `hello_world`, open `aea-config.yaml` and change the value of `message` to something else. Then run the agent: `aea run`
 
 You should now see your new message printed on the screen.

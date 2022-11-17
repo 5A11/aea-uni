@@ -1,5 +1,4 @@
-
-We will use the terms agent and AEA interchangeably.
+# Autonomous Economic Agent (AEA) University
 
 ## Legend
 

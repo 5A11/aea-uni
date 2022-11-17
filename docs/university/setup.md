@@ -60,7 +60,7 @@ You can use any common virtual environment manager for Python. In this lesson, w
 
 !!! example "Step 3"
     === "pipenv"
-        Create a new `pipenv` environment in the `my_aea_projects` directory and enter it:
+        Create a new `pipenv` environment in the `my_aea_projects` directory and enter it (you can use Python version `3.8`, `3.9`, or `3.10` in the command):
         ``` bash
         pipenv --python 3.9 && pipenv shell
         ```
@@ -86,14 +86,12 @@ You can use any common virtual environment manager for Python. In this lesson, w
         pip install 'aea[all]'
         ```
 
-## Set up author handle
+## Initialisation
 
-AEAs, and the components from which they are built, can be developed by anyone. Create an author handle to be used in any agent and component you create: 
-
-[//]: # (and pushed to the <a href="https://aea-registry.fetch.ai" target="_blank">AEA registry</a> for others to use. The registry is a place where complete agents or individual agent components are stored. To use the registry, you need to register an author handle.  )
+By initialising the AEA framework, you will pick an author handle which will be used in any agent or agent component you create.
 
 !!! example "Step 5"
-    Set up your author handle using the `init` command:
+    Initialise the AEA framework using the `init` command:
     
     ``` bash
     aea init

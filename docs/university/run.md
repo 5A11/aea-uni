@@ -4,7 +4,7 @@
 ## Fetch your first agent
 
 !!! example "Step 1"
-    Fetch the `my_first_aea` agent and get into the agent's project folder:
+    Fetch the `hello_world` agent and get into the agent's project folder:
     ``` bash
     aea fetch fetchai/hello_world:0.1.4
     cd hello_world
@@ -72,5 +72,5 @@ You can delete an AEA with the `delete` command from its parent directory.
 
 !!! example "Delete the agent:"
     ``` bash
-    aea delete my_first_aea
+    aea delete hello_world
     ```

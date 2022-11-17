@@ -1,6 +1,6 @@
-site_name: AEA University
+site_name: Autonomous Economic Agent University
 site_url: https://uni.fetch.ai/
-site_description: Learn everything about AEAs.
+site_description: Learn everything about Autonomous Economic Agent (AEA).
 edit_uri: ""
 repo_url: ""
 site_author: developer@fetch.ai
@@ -38,11 +38,13 @@ theme:
   custom_dir: overrides # Needed for announcements
 
 nav:
-  - Welcome to the AEA University: "index.md"
+  - "":
+    - "Welcome": "index.md"
   - "Unit 1: Basics":
     - "Lesson 1: Setting up your environment": 'university/setup.md'
-    - "Lesson 2: Running an agent": 'university/run.md'
-    - "Lesson 3: Agent project structure": 'university/project.md'
+    - "Lesson 2: What is an agent?": 'university/agent.md'
+    - "Lesson 3: Running an agent": 'university/run.md'
+    - "Lesson 4: Agent projects": 'university/project.md'
 
 markdown_extensions:
   - attr_list # Required by images
