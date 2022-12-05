@@ -11,7 +11,7 @@ git clone https://github.com/fetchai/aea-uni.git && cd aea-uni
 Ensure you have [poetry](https://python-poetry.org/docs/#installation) installed on your system. Then:
 
 ```bash
-make new_env
+make new-env
 ```
 
 Enter the new shell:
@@ -23,7 +23,7 @@ poetry shell
 Start a live-reloading server:
 
 ```bash
-mkdocs serve
+make docs-live
 ```
 
 <!-- markdown-link-check-disable-next-line -->

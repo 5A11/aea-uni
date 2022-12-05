@@ -7,12 +7,11 @@
 
 v := $(shell pip -V | grep virtualenvs)
 
-.PHONY: new_env
-new_env: clean
+.PHONY: new-env
+new-env: clean
 	if [ -z "$v" ];\
 	then\
-		poetry install --sync;\
-		poetry run pip install -e .[all];\
+		poetry install --no-root;\
 		echo "Enter virtual environment with all development dependencies now: 'poetry shell'.";\
 	else\
 		echo "In a virtual environment! Exit first: 'exit'.";\
@@ -23,9 +22,14 @@ new_env: clean
 ########################################
 
 # Build documentation
-.PHONY: docs
+.PHONY: docs-build
 docs:
 	mkdocs build --clean
+
+# Live documentation server
+.PHONY: docs-live
+docs-live:
+	mkdocs serve
 
 ########################################
 ### Clear the caches and temporary files
