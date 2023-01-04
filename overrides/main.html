@@ -1,10 +1,7 @@
-{% extends "base.html" %}
-
-{% block announce %}
+{% extends "base.html" %} {% block announce %}
 <!-- What you put here will be displayed as an announcement at the top of every page's header-->
-  <span class="twemoji">
-  {% set icon = "material/alert-decagram" %}
-  {% include ".icons/" ~ icon ~ ".svg" %}
-  </span>
-New <a href="/university/setup/"><b>Basics</b></a> Unit is out!
-{% endblock %}
+<span class="twemoji">
+  {% set icon = "material/alert-decagram" %} {% include ".icons/" ~ icon ~
+  ".svg" %}
+</span>
+New <a href="/university/setup/"><b>Basics</b></a> Unit is out! {% endblock %}
