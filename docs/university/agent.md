@@ -15,7 +15,7 @@ Let's break down the term **Autonomous Economic Agent (AEA)**:
 * **Autonomous**: AEAs act independently of constant input from their owner and autonomously execute actions to achieve their goals.
 * **Economic**: AEAs have a narrow and specific focus: creating economic value for their owner.
 
-??? tip "Some of the other characteristics AEAs have:"
+??? tip "Some of the other characteristics AEAs typically have:"
 
     * **Proactive**: AEAs are proactive; they take the initiative and perform actions that take them closer to their goals. 
     * **Reactive**: AEAs are also reactive; they are aware of the environment they are in, perceive changes in the environment, and react to these changes in accordance to their goals.
@@ -25,7 +25,7 @@ Let's break down the term **Autonomous Economic Agent (AEA)**:
 
 * **Any agent**: AEAs are NOT meant to address any needs their owners might have. They have a clear and well-defined focus, which is generating economic value for their owner and this is manifested in a variety of different ways in their design.
 * **Digital twins**: An AEA is NOT it's owner's twin in the digital world; i.e. mirroring their preferences, values, and priorities. An AEA can be given whatever preference, value, and priority its owner wants them to have in the digital world.
-* **APIs or Sensors**: These do NOT have any agency. They just "sit there" and respond to requests/changes in the environment.
+* **APIs or Sensors**: These do NOT have any agency, nor proactiveness. They just "sit there" and respond to requests/changes in the environment.
 * **Smart contracts**: Similar to APIs and sensors, smart contracts do NOT display any proactiveness; they are purely reactive to external requests (in their case, contract calls and transactions).
 * **Artificial General Intelligence (AGI)**: AEAs have a well-defined, narrow, and goal directed focus that involves some economic gain. 
 

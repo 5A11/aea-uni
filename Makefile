@@ -23,12 +23,12 @@ new-env: clean
 
 # Build documentation
 .PHONY: docs-build
-docs:
+docs-build:
 	mkdocs build --clean
 
 # Live documentation server
-.PHONY: docs-live
-docs-live:
+.PHONY: docs
+docs:
 	mkdocs serve
 
 ########################################

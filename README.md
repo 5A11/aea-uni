@@ -23,7 +23,7 @@ poetry shell
 Start a live-reloading server:
 
 ```bash
-make docs-live
+make docs
 ```
 
 <!-- markdown-link-check-disable-next-line -->
