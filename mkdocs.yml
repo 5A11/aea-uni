@@ -4,7 +4,7 @@ site_description: Learn everything about Autonomous Economic Agent (AEA).
 edit_uri: ""
 repo_url: ""
 site_author: developer@fetch.ai
-
+dev_addr: 127.0.0.1:8001
 copyright: Copyright &copy; 2018 - 2022 Fetch.ai
 
 strict: true
@@ -46,7 +46,7 @@ nav:
     - "Lesson 2: What is an agent?": 'university/agent.md'
     - "Lesson 3: Running an agent": 'university/run.md'
     - "Lesson 4: Agent projects": 'university/project.md'
-    - "Exam": "http://127.0.0.1:5173/exam/aea-unit-001"
+    - "Exam": 'university/exam.md'
 
 markdown_extensions:
   - attr_list # Required by images
@@ -80,6 +80,9 @@ extra_javascript:
 plugins:
   - search # Enables search
   - macros
+  - exclude:
+      glob:
+        - university-quiz-components/*
 
 extra:
   social:
