@@ -9,6 +9,8 @@ packages = [{include = "aea_uni"}]
 [tool.poetry.dependencies]
 python = "^3.8"
 mkdocs-material = "^9.0.1"
+mkdocs-exclude = "^1.0.2"
+mkdocs-macros-plugin = "^0.7.0"
 
 [build-system]
 requires = ["poetry-core"]
