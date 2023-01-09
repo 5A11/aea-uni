@@ -31,6 +31,7 @@ const OnePageQuizResultPage = () => {
       payload: false,
     });
     dispatch({ type: QuizReducerActions.INCREASE_RETRY_COUNT });
+    window.document.querySelector(".md-typeset h1").style = "display: block;";
     navigate(`/university/exam/`);
   };
 
@@ -91,7 +92,7 @@ const OnePageQuizResultPage = () => {
               <div className="text-center">
                 {badgeName && (
                   <div>
-                    <h2 className="text-xl font-medium leading-6 text-dark-900 mb-4">
+                    <h2 className="!mb-4 !mt-0">
                       You received a {badgeName} badge!
                     </h2>
                     <img
@@ -102,10 +103,7 @@ const OnePageQuizResultPage = () => {
                   </div>
                 )}
                 <h3
-                  className={classNames(
-                    "text-2xl font-medium leading-6 text-dark-900",
-                    { "mt-4": badgeName }
-                  )}
+                  className={classNames({ "!mt-4": badgeName })}
                   id="modal-title">
                   {data.statistics.correct} out of {data.statistics.totalScore}
                 </h3>

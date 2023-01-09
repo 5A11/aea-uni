@@ -84,3 +84,9 @@
 .admonition-title {
   padding-inline: 0.6rem !important;
 }
+
+.quiz_timer {
+  position: absolute;
+  top: 26px;
+  right: 0;
+}

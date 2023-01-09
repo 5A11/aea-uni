@@ -1,3 +1,13 @@
+
+<style>
+  .md-typeset h1 {
+    display: none;
+  }
+  article.md-content__inner{
+    position: relative !important;
+  }
+</style>
+
 <div id="root"></div>
 
 <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
@@ -6,13 +16,13 @@
 
 <script>
   const id = document.querySelector('#root')
-  let count = 0;
+  let run = 0;
 
   if(window.renderQuizData){
-  while(!count){
+  while(!run){
       window.renderQuizData()
       if(id){
-        count = 1
+        run = 1
       }
     }
   }

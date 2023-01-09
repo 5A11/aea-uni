@@ -97,6 +97,7 @@ const OnePageQuizPage = () => {
     }
 
     dispatch({ type: QuizReducerActions.SET_SUBMIT_TRUE });
+    window.document.querySelector(".md-typeset h1").style = "display: none;";
   };
 
   const handleTimeOut = () => handleSubmit();
@@ -126,6 +127,7 @@ const OnePageQuizPage = () => {
       type: QuizReducerActions.SET_IS_SHOW_INSTRUCTIONS_PAGE,
       payload: false,
     });
+    window.document.querySelector(".md-typeset h1").style = "display: block;";
   };
 
   useEffect(() => {
@@ -203,9 +205,9 @@ const OnePageQuizPage = () => {
           </div>
         </div>
       ) : (
-        <section className="h-full py-4">
-          <div className="overflow-hidden rounded-lg transition min-w-1/3 max-w-11/12 mx-auto py-4 px-2 h-full">
-            <div className="flex justify-end items-center">
+        <section className="h-full">
+          <div className="overflow-hidden rounded-lg transition min-w-1/3 mx-auto h-full">
+            <div className="quiz_timer">
               <CountdownTimer time={quizTime} onComplete={handleTimeOut} />
             </div>
             <div className="min-h-[480px]">
