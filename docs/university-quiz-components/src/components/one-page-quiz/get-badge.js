@@ -1,26 +1,21 @@
 import { Badge } from "./constants";
-import Grandmaster from "../../assets/badge/Grand Master_I.svg";
-import Master from "../../assets/badge/Master_I.svg";
-import Gold from "../../assets/badge/Gold_I.svg";
-import Silver from "../../assets/badge/Silver_I.svg";
-import Bronze from "../../assets/badge/Bronze_I.svg";
 
 function getBadge(badge) {
   switch (badge) {
     case Badge.Grandmaster: {
-      return Grandmaster;
+      return "assets/badge/Grand_Master_I.svg";
     }
     case Badge.Master: {
-      return Master;
+      return "assets/badge/Master_I.svg";
     }
     case Badge.Gold: {
-      return Gold;
+      return "assets/badge/Gold_I.svg";
     }
     case Badge.Silver: {
-      return Silver;
+      return "assets/badge/Silver_I.svg";
     }
     case Badge.Bronze: {
-      return Bronze;
+      return "assets/badge/Bronze_I.svg";
     }
   }
 }

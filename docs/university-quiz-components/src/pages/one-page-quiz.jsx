@@ -192,10 +192,11 @@ const OnePageQuizPage = () => {
     <>
       {isShowInstruction ? (
         <div className="w-full flex items-center justify-center h-full">
-          <div>
+          <div className="flex items-center justify-center flex-col">
             <h2 className="text-center">Instructions</h2>
             <button
-              className="inline-flex w-full justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-off-brand focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 sm:ml-3 sm:w-auto sm:text-sm mt-3 min-w-[180px]"
+              type="button"
+              className="btn btn-blue"
               onClick={handleHideInstructionsPage}>
               Start
             </button>
@@ -203,7 +204,7 @@ const OnePageQuizPage = () => {
         </div>
       ) : (
         <section className="h-full py-4">
-          <div className="overflow-hidden rounded-lg shadow transition hover:shadow-lg min-w-1/3 max-w-11/12 mx-auto py-4 h-full">
+          <div className="overflow-hidden rounded-lg transition min-w-1/3 max-w-11/12 mx-auto py-4 px-2 h-full">
             <div className="flex justify-end items-center">
               <CountdownTimer time={quizTime} onComplete={handleTimeOut} />
             </div>
@@ -212,10 +213,10 @@ const OnePageQuizPage = () => {
                 <QuizCard quiz={item} index={index} key={index} />
               ))}
             </div>
-            <div className="text-center mt-4">
+            <div className="text-center mt-10">
               <button
                 type="button"
-                className="inline-block rounded border border-brand bg-off-brand text-center py-3 text-sm font-medium text-white hover:bg-brand focus:outline-none focus:ring active:text-brand shadow hover:shadow-lg disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:border-gray-400 disabled:text-black font-medium disabled:cursor-not-allowed mx-4 w-28"
+                className="btn btn-blue"
                 onClick={handleSubmit}>
                 Submit
               </button>

@@ -45,33 +45,38 @@ const QuizCard = ({ quiz, index }) => {
   }, [quiz]);
 
   return (
-    <div className="sm:max-w-full mx-auto my-12 px-4 py-3 rounded border border-light-800">
-      <p
-        className="text-lg mb-3"
-        dangerouslySetInnerHTML={{
-          __html: formatQuizTitle(quiz.question),
-        }}></p>
-      <div>
-        {quiz.type === "radio" &&
-          quiz.options.map((label, key) => (
-            <QuizRadioButton label={label} index={index} key={key} />
-          ))}
+    <>
+      <div className="admonition">
+        <p
+          className="admonition-title"
+          dangerouslySetInnerHTML={{
+            __html: formatQuizTitle(quiz.question),
+          }}></p>
 
-        {quiz.type === "checkbox" &&
-          (answers[index]?.data ?? []).map(({ name, checked }, key) => (
-            <QuizCheckbox
-              label={name}
-              index={index}
-              checked={checked}
-              key={key}
-            />
-          ))}
+        <div>
+          {quiz.type === "radio" &&
+            quiz.options.map((label, key) => (
+              <QuizRadioButton label={label} index={index} key={key} />
+            ))}
 
-        {quiz.type === "text" && <QuizInput index={index} />}
+          {quiz.type === "checkbox" &&
+            (answers[index]?.data ?? []).map(({ name, checked }, key) => (
+              <QuizCheckbox
+                label={name}
+                index={index}
+                checked={checked}
+                key={key}
+              />
+            ))}
 
-        {quiz.type === "multiple" && <QuizMultiple quiz={quiz} index={index} />}
+          {quiz.type === "text" && <QuizInput index={index} />}
+
+          {quiz.type === "multiple" && (
+            <QuizMultiple quiz={quiz} index={index} />
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

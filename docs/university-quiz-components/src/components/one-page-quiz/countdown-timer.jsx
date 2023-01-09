@@ -46,7 +46,7 @@ const CountdownTimer = ({ time, onComplete }) => {
   }, [time]);
 
   return (
-    <div className="flex items-center font-medium rounded-full bg-off-brand p-1 pr-2 text-white min-w-[104px] h-8">
+    <div className="flex items-center font-medium rounded-full bg-off-brand p-1 pr-2 min-w-[104px] h-8">
       <ClockIcon className="h-24px w-24px mr-1" />
       <span>
         {minutes}min {seconds}s

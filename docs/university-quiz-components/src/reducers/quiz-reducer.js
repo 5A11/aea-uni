@@ -19,6 +19,7 @@ export const QuizReducerActions = {
   RESET: "RESET",
   SET_TOTAL_SCORE: "SET_TOTAL_SCORE",
   INCREASE_RETRY_COUNT: "INCREASE_RETRY_COUNT",
+  RESET_ANSWERS: "RESET_ANSWERS",
 };
 
 const defaultState = {
@@ -108,6 +109,12 @@ export const quizReducer = (state, action) => {
           ...state.answers,
           [index]: { type, data },
         },
+      };
+    }
+    case QuizReducerActions.RESET_ANSWERS: {
+      return {
+        ...state,
+        answers: {},
       };
     }
     case QuizReducerActions.UPDATE_ANSWER_CHECKBOX: {

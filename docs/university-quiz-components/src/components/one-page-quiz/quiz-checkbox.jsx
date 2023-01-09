@@ -17,20 +17,22 @@ const QuizCheckbox = ({ label, index, checked }) => {
     });
   };
 
+  const id = `${label.toString().toLowerCase().split(" ").join("-")}-${index}`;
+
   return (
-    <div className="my-1 flex items-center pl-4 rounded border border-gray-200 cursor-pointer hover:border-gray-400">
+    <div className="my-2 flex items-center pl-4 rounded border-blue cursor-pointer">
       <input
-        id={label}
+        id={id}
         type="checkbox"
         value={label}
         name={label}
-        className="cursor-pointer w-4 h-4 text-blue-600 bg-gray-100 border-gray-300"
+        className="cursor-pointer w-3 h-3 bg-gray-100 border-gray-300"
         checked={checked}
         onChange={handleCheckboxChange}
       />
       <label
-        htmlFor={label}
-        className="cursor-pointer py-4 ml-2 w-full text-sm font-medium text-light-900 dark:text-light pr-2">
+        htmlFor={id}
+        className="cursor-pointer py-2 ml-2 w-full font-medium pr-2 text-xsm">
         {label}
       </label>
     </div>

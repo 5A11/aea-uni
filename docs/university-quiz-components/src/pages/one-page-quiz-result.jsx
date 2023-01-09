@@ -20,6 +20,7 @@ const OnePageQuizResultPage = () => {
 
   const handleRetry = () => {
     setQuizRetryModal(true);
+    dispatch({ type: QuizReducerActions.RESET_ANSWERS });
   };
 
   const handleQuizRetryModalYes = () => {
@@ -84,7 +85,7 @@ const OnePageQuizResultPage = () => {
   return (
     <>
       <div className="flex flex-col justify-center items-center h-full">
-        <div className="transform overflow-hidden rounded-lg transition-all sm:my-8 sm:w-full sm:max-w-lg shadow">
+        <div className="transform overflow-hidden rounded-lg transition-all sm:my-8 sm:w-full sm:max-w-lg shadow-sm">
           <div className="p-4 sm:p-6 sm:pb-4">
             <div className="text-center">
               <div className="text-center">
@@ -112,19 +113,16 @@ const OnePageQuizResultPage = () => {
             </div>
           </div>
         </div>
-        <div className="px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 rounded mt-32 shadow-lg">
+        <div className="px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 rounded shadow-sm">
           <a
             href="/"
             onClick={() => {
               dispatch({ type: QuizReducerActions.RESET });
             }}
-            className="mt-3 inline-flex w-full justify-center rounded-md border border-gray-300 bg-gray-900 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-dark-800 focus:outline-none focus:ring-2 focus:ring-off-brand focus:ring-offset-2 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+            className="btn btn-blue !ml-3 !text-white">
             Done
           </a>
-          <button
-            type="button"
-            className="mt-3 inline-flex w-full justify-center rounded-md border border-gray-300 bg-gray-900 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-dark-800 focus:outline-none focus:ring-2 focus:ring-off-brand focus:ring-offset-2 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-            onClick={handleRetry}>
+          <button type="button" className="btn btn-blue" onClick={handleRetry}>
             Retry
           </button>
         </div>

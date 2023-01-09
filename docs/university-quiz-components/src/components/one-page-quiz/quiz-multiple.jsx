@@ -16,11 +16,9 @@ const QuizMultiple = ({ quiz: subQuizData, index }) => {
     <>
       {subQuestions?.map((quiz, questionIndex) => {
         return (
-          <div
-            key={questionIndex}
-            className="w-full mx-auto my-4 p-4 rounded border border-light-800">
+          <div key={questionIndex} className="admonition">
             <p
-              className="text-lg mb-3"
+              className="admonition-title"
               dangerouslySetInnerHTML={{
                 __html: formatQuizTitle(quiz.question),
               }}></p>
