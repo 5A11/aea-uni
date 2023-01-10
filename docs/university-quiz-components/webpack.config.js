@@ -1,5 +1,6 @@
 const path = require("path");
 const WindiCSSWebpackPlugin = require("windicss-webpack-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
 
 module.exports = {
   mode: "development",
@@ -41,4 +42,8 @@ module.exports = {
     extensions: [".jsx", ".js"],
   },
   plugins: [new WindiCSSWebpackPlugin()],
+  optimization: {
+    minimize: true,
+    minimizer: [new TerserPlugin()],
+  },
 };
