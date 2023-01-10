@@ -35,7 +35,6 @@ theme:
     - search.share # Show share button for copying deep link to the current search query and result
     - toc.follow # Follow the table of content
     - toc.integrate # ToC on the left
-    - open-external-nav-link-in-new-tab # Added custom feature to open external navigation links in a new tab.
   custom_dir: overrides # Needed for announcements
 
 nav:
@@ -47,6 +46,7 @@ nav:
     - "Lesson 3: Running an agent": 'university/run.md'
     - "Lesson 4: Agent projects": 'university/project.md'
     - "Exam": 'university/exam.md'
+  - "Leaderboard": 'leaderboard/index.md'
 
 markdown_extensions:
   - attr_list # Required by images
@@ -82,7 +82,7 @@ plugins:
   - macros
   - exclude:
       glob:
-        - university-quiz-components/*
+        - university-**-components/*
 
 extra:
   social:
@@ -107,4 +107,4 @@ extra:
     - icon: fontawesome/brands/linkedin
       link: https://bit.ly/3kNO70p
       name: fetch.ai on linkedin
-  leaderboard_url: "http://127.0.0.1:5173/leaderboards"
+  leaderboard_url: "/leaderboard"

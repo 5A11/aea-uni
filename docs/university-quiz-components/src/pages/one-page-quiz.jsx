@@ -199,7 +199,8 @@ const OnePageQuizPage = () => {
             <button
               type="button"
               className="btn btn-blue"
-              onClick={handleHideInstructionsPage}>
+              onClick={handleHideInstructionsPage}
+            >
               Start
             </button>
           </div>
@@ -219,7 +220,8 @@ const OnePageQuizPage = () => {
               <button
                 type="button"
                 className="btn btn-blue"
-                onClick={handleSubmit}>
+                onClick={handleSubmit}
+              >
                 Submit
               </button>
             </div>

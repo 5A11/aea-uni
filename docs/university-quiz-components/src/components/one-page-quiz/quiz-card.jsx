@@ -51,7 +51,8 @@ const QuizCard = ({ quiz, index }) => {
           className="admonition-title"
           dangerouslySetInnerHTML={{
             __html: formatQuizTitle(quiz.question),
-          }}></p>
+          }}
+        ></p>
 
         <div>
           {quiz.type === "radio" &&

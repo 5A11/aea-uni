@@ -32,7 +32,8 @@ const QuizCheckbox = ({ label, index, checked }) => {
       />
       <label
         htmlFor={id}
-        className="cursor-pointer py-2 ml-2 w-full font-medium pr-2 text-xsm">
+        className="cursor-pointer py-2 ml-2 w-full font-medium pr-2 text-xsm"
+      >
         {label}
       </label>
     </div>

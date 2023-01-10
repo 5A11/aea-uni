@@ -112,7 +112,8 @@ const OnePageQuizResultPage = () => {
                 )}
                 <h3
                   className={classNames({ "!mt-4": badgeName })}
-                  id="modal-title">
+                  id="modal-title"
+                >
                   {data.statistics.correct} out of {data.statistics.totalScore}
                 </h3>
               </div>
@@ -125,7 +126,8 @@ const OnePageQuizResultPage = () => {
             onClick={() => {
               dispatch({ type: QuizReducerActions.RESET });
             }}
-            className="btn btn-blue !ml-3 !text-white">
+            className="btn btn-blue !ml-3 !text-white"
+          >
             Done
           </a>
           <button type="button" className="btn btn-blue" onClick={handleRetry}>

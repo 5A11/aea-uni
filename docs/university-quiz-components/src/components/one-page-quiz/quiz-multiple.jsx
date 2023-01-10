@@ -21,7 +21,8 @@ const QuizMultiple = ({ quiz: subQuizData, index }) => {
               className="admonition-title"
               dangerouslySetInnerHTML={{
                 __html: formatQuizTitle(quiz.question),
-              }}></p>
+              }}
+            ></p>
             <div>
               {quiz.type === "radio" &&
                 quiz.options.map((label, key) => (
