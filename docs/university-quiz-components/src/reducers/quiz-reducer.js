@@ -156,6 +156,7 @@ export const quizReducer = (state, action) => {
           score: 0,
           correct: 0,
           wrong: 0,
+          totalScore: 0,
         },
       };
     }

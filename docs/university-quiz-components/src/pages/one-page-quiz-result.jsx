@@ -21,6 +21,14 @@ const OnePageQuizResultPage = () => {
   const handleRetry = () => {
     setQuizRetryModal(true);
     dispatch({ type: QuizReducerActions.RESET_ANSWERS });
+    dispatch({
+      type: QuizReducerActions.SET_QUIZZES,
+      payload: [],
+    });
+    dispatch({
+      type: QuizReducerActions.RESET_STATISTICS,
+      payload: [],
+    });
   };
 
   const handleQuizRetryModalYes = () => {
