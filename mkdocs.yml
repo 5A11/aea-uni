@@ -76,6 +76,7 @@ extra_css:  # Required for the Fetchy design style
 
 extra_javascript:
   - js/termynal-fast.js
+  - js/auth-refresh.js
 
 plugins:
   - search # Enables search
@@ -108,3 +109,5 @@ extra:
       link: https://bit.ly/3kNO70p
       name: fetch.ai on linkedin
   leaderboard_url: "/leaderboard"
+  network_chain_id: "fetchhub-4"
+  server_url: "http://127.0.0.1:8000"

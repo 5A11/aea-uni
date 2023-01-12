@@ -1,14 +1,14 @@
 import React, { useReducer } from "react";
 import QuizContext from "./context/quiz-context";
-import OnePageQuizPage from "./pages/one-page-quiz";
 import { quizReducer, quizState } from "./reducers/quiz-reducer";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import OnePageQuizResultPage from "./pages/one-page-quiz-result";
+import Exam from "./pages/exam";
 
 const router = createBrowserRouter([
   {
     path: "/university/exam/",
-    element: <OnePageQuizPage />,
+    element: <Exam />,
   },
   {
     path: "/university/exam/result",

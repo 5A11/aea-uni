@@ -103,7 +103,28 @@ class ~ " md-header--lifted" %} {% endif %}
       </label>
       {% endif %} {% endfor %}
     </form>
-    {% endif %} {% if config.extra.alternate %}
+    {% endif %}
+    <div class="md-header__option" id="login_btn_container">
+      <div class="header_nav_item">
+        <button
+          class="md-header__button"
+          id="login_btn"
+          onclick="createAuthAccessToken('{{config.extra.server_url}}', '{{config.extra.network_chain_id}}')"
+          style="display: none"
+        >
+          Login
+        </button>
+        <button
+          class="md-header__button"
+          id="logout_btn"
+          onclick="logout()"
+          style="display: none"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+    {% if config.extra.alternate %}
     <div class="md-header__option">
       <div class="md-select">
         {% set icon = config.theme.icon.alternate or "material/translate" %}
@@ -141,3 +162,138 @@ class ~ " md-header--lifted" %} {% endif %}
   {% if "navigation.tabs.sticky" in features %} {% if "navigation.tabs" in
   features %} {% include "partials/tabs.html" %} {% endif %} {% endif %}
 </header>
+
+<script>
+  function getFetchWalletApi() {
+    return window.fetchBrowserWallet;
+  }
+
+  async function createAuthAccessToken(SERVER_URL, NETWORK_CHAIN_ID) {
+    const wallet = getFetchWalletApi();
+    if (wallet === undefined) {
+      throw new Error("Unable to detected fetch wallet");
+    }
+
+    // enable the network and get the key
+    await wallet.keplr.enable(NETWORK_CHAIN_ID);
+    const key = await wallet.keplr.getKey(NETWORK_CHAIN_ID);
+    const address = key.bech32Address;
+
+    // request the challenge
+    const payload = {
+      requester: address,
+    };
+
+    let r = await fetch(`${SERVER_URL}/v1/auth/challenge`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) {
+      throw new Error("Unable to generate challenge");
+    }
+
+    const challengeResponse = await r.json();
+
+    let signature;
+    try {
+      signature = await wallet.keplr.signArbitrary(
+        NETWORK_CHAIN_ID,
+        address,
+        challengeResponse.challenge
+      );
+    } catch (error) {
+      throw new Error(`Unable to generate proof signature: ${error}`);
+    }
+
+    const proofRequest = {
+      requester: address,
+      challenge: challengeResponse.challenge,
+      nonce: challengeResponse.nonce,
+      public_key: signature.pub_key,
+      signature: signature.signature,
+    };
+
+    r = await fetch(`${SERVER_URL}/v1/auth/prove`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(proofRequest),
+    });
+    if (!r.ok) {
+      throw new Error("Unable to complete challenge proof");
+    }
+
+    const proofResponse = await r.json();
+
+    window.localStorage.setItem(
+      "walletAddress",
+      JSON.stringify(proofResponse.requester)
+    );
+    window.localStorage.setItem(
+      "accessToken",
+      JSON.stringify(proofResponse.access_token)
+    );
+  }
+
+  function toggleLoginButtons(walled_address) {
+    if (walled_address) {
+      document.getElementById("logout_btn").style = "display: block;";
+      document.getElementById("login_btn").style = "display: none;";
+    } else {
+      document.getElementById("logout_btn").style = "display: none;";
+      document.getElementById("login_btn").style = "display: block;";
+    }
+  }
+
+  function logout() {
+    window.localStorage.removeItem("walletAddress");
+    window.localStorage.removeItem("accessToken");
+    return;
+  }
+
+  function watchAnyObject(
+    object = {},
+    methods = [],
+    callbackBefore = function () {},
+    callbackAfter = function () {}
+  ) {
+    for (let method of methods) {
+      const original = object[method].bind(object);
+      const newMethod = function (...args) {
+        callbackBefore(method, ...args);
+        const result = original.apply(null, args);
+        callbackAfter(method, result, ...args);
+        return result;
+      };
+      object[method] = newMethod.bind(object);
+    }
+  }
+
+  watchAnyObject(
+    window.localStorage,
+    ["setItem", "getItem", "removeItem"],
+    (method, key, value) => {
+      if (method === "setItem") {
+        if (key === "walletAddress") {
+          toggleLoginButtons(value);
+        }
+      }
+      if (method === "removeItem") {
+        if (key === "walletAddress") {
+          toggleLoginButtons("");
+        }
+      }
+    },
+    (method, result, key) => {
+      if (method === "getItem") {
+        if (key === "walletAddress") {
+          toggleLoginButtons(result);
+        }
+      }
+    }
+  );
+</script>
