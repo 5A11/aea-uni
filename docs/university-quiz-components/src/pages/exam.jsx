@@ -48,6 +48,11 @@ function watchAnyObject(
 
 const Exam = () => {
   const [walletAddress, setWalletAddress] = useState("");
+  const [isRenderComponents, setIsRenderComponents] = useState(false);
+
+  useEffect(() => {
+    if (walletAddress !== "") setIsRenderComponents(true);
+  }, [walletAddress]);
 
   useEffect(() => {
     watchAnyObject(
@@ -61,7 +66,7 @@ const Exam = () => {
         }
         if (method === "removeItem") {
           if (key === "walletAddress") {
-            setWalletAddress("");
+            setWalletAddress(undefined);
           }
         }
       },
@@ -75,8 +80,12 @@ const Exam = () => {
     );
   }, [window.localStorage]);
 
-  // handle the error cases
+  if (!isRenderComponents) {
+    return <></>;
+  }
+
   if (!isFetchWalletInstalled()) {
+    // handle the error cases
     return <ExtensionNotInstalled />;
   } else if (!walletAddress) {
     return <NotLoggedInPage />;

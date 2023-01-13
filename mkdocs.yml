@@ -46,7 +46,7 @@ nav:
     - "Lesson 3: Running an agent": 'university/run.md'
     - "Lesson 4: Agent projects": 'university/project.md'
     - "Exam": 'university/exam.md'
-  - "Leaderboard": 'leaderboard/index.md'
+    - "Leaderboard": 'leaderboard/index.md'
 
 markdown_extensions:
   - attr_list # Required by images
