@@ -20,6 +20,7 @@ export const QuizReducerActions = {
   SET_TOTAL_SCORE: "SET_TOTAL_SCORE",
   INCREASE_RETRY_COUNT: "INCREASE_RETRY_COUNT",
   RESET_ANSWERS: "RESET_ANSWERS",
+  SET_BADGE_NAME: "SET_BADGE_NAME",
 };
 
 const defaultState = {
@@ -33,6 +34,7 @@ const defaultState = {
     correct: 0,
     wrong: 0,
     retry: 0,
+    badge: "",
   },
   quizzes: [],
   answers: {},
@@ -68,6 +70,15 @@ export const quizReducer = (state, action) => {
         statistics: {
           ...state.statistics,
           totalScore: +action.payload,
+        },
+      };
+    }
+    case QuizReducerActions.SET_BADGE_NAME: {
+      return {
+        ...state,
+        statistics: {
+          ...state.statistics,
+          badge: action.payload,
         },
       };
     }

@@ -1,17 +1,14 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { QuizReducerActions, quizState } from "../reducers/quiz-reducer";
 import QuizRetryModal from "../components/one-page-quiz/quiz-retry-modal";
 import { useQuizContext } from "../context/quiz-context";
-import calculatePercentage from "../utils/calculate-percentage";
-import { Badge } from "../components/one-page-quiz/constants";
 import { getBadge } from "../components/one-page-quiz/get-badge";
 import classNames from "classnames";
 
 const OnePageQuizResultPage = () => {
   const [data, setData] = useState(quizState);
   const [quizRetryModal, setQuizRetryModal] = useState(false);
-  const [badgeName, setBadgeName] = useState(Badge.None);
 
   const { dispatch } = useQuizContext();
 
@@ -43,40 +40,6 @@ const OnePageQuizResultPage = () => {
     navigate(`/university/exam/`);
   };
 
-  const handleBadge = useCallback(() => {
-    const percentage = calculatePercentage(
-      data.statistics.correct,
-      data.statistics.totalScore
-    );
-
-    switch (true) {
-      case percentage === 100 && data.statistics.retry === 0: {
-        setBadgeName(Badge.Grandmaster);
-        break;
-      }
-      case percentage === 100: {
-        setBadgeName(Badge.Master);
-        break;
-      }
-      case percentage > 90: {
-        setBadgeName(Badge.Gold);
-        break;
-      }
-      case percentage > 80: {
-        setBadgeName(Badge.Silver);
-        break;
-      }
-      case percentage > 70: {
-        setBadgeName(Badge.Bronze);
-        break;
-      }
-      default: {
-        setBadgeName(Badge.None);
-        break;
-      }
-    }
-  }, [data]);
-
   useEffect(() => {
     if (!location.state) {
       navigate(`/university/exam/`, { replace: true });
@@ -87,10 +50,6 @@ const OnePageQuizResultPage = () => {
     setData(location?.state?.data);
   }, [location.state]);
 
-  useEffect(() => {
-    handleBadge();
-  }, [data]);
-
   return (
     <>
       <div className="flex flex-col justify-center items-center h-full">
@@ -98,20 +57,20 @@ const OnePageQuizResultPage = () => {
           <div className="p-4 sm:p-6 sm:pb-4">
             <div className="text-center">
               <div className="text-center">
-                {badgeName && (
+                {data.statistics.badge && (
                   <div>
                     <h2 className="!mb-4 !mt-0">
-                      You received a {badgeName} badge!
+                      You received a {data.statistics.badge} badge!
                     </h2>
                     <img
-                      src={getBadge(badgeName)}
-                      alt={`${badgeName} badge icon`}
+                      src={getBadge(data.statistics.badge)}
+                      alt={`${data.statistics.badge} badge icon`}
                       className="mx-auto max-h-[150px] max-w-[150px] w-full"
                     />
                   </div>
                 )}
                 <h3
-                  className={classNames({ "!mt-4": badgeName })}
+                  className={classNames({ "!mt-4": data.statistics.badge })}
                   id="modal-title"
                 >
                   {data.statistics.correct} out of {data.statistics.totalScore}

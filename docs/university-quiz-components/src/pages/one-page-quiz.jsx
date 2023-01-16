@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import quizData from "../data/quiz-data";
 import { getMinutesAndSecondsFromSeconds, quizUtil } from "../utils";
 import QuizCard from "../components/one-page-quiz/quiz-card";
@@ -6,6 +6,9 @@ import { CountdownTimer } from "../components/one-page-quiz";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuizContext } from "../context/quiz-context";
 import { QuizReducerActions } from "../reducers/quiz-reducer";
+import { storeResult } from "../api/exam";
+import { Badge } from "../components/one-page-quiz/constants";
+import calculatePercentage from "../utils/calculate-percentage";
 
 const OnePageQuizPage = () => {
   const [quizTime, setQuizTime] = useState({
@@ -14,7 +17,49 @@ const OnePageQuizPage = () => {
   });
 
   const { state, dispatch } = useQuizContext();
-  const { quizzes, answers, isSubmitted, isShowInstruction } = state;
+  const { quizzes, answers, isSubmitted, isShowInstruction, statistics } =
+    state;
+
+  const updateBadgeName = (badge) => {
+    dispatch({
+      type: QuizReducerActions.SET_BADGE_NAME,
+      payload: badge,
+    });
+  };
+
+  const handleBadge = useCallback(() => {
+    const percentage = calculatePercentage(
+      statistics.correct,
+      statistics.totalScore
+    );
+
+    switch (true) {
+      case percentage === 100 && statistics.retry === 0: {
+        updateBadgeName(Badge.Grandmaster);
+        break;
+      }
+      case percentage === 100: {
+        updateBadgeName(Badge.Master);
+        break;
+      }
+      case percentage > 90: {
+        updateBadgeName(Badge.Gold);
+        break;
+      }
+      case percentage > 80: {
+        updateBadgeName(Badge.Silver);
+        break;
+      }
+      case percentage > 70: {
+        updateBadgeName(Badge.Bronze);
+        break;
+      }
+      default: {
+        updateBadgeName(Badge.None);
+        break;
+      }
+    }
+  }, [statistics]);
 
   const navigate = useNavigate();
 
@@ -38,7 +83,7 @@ const OnePageQuizPage = () => {
     return typeof quiz.score === "number" ? quiz.score : 1; // default value.
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const answersKeys = Object.keys(answers);
 
     for (const answerIndex of answersKeys) {
@@ -95,6 +140,11 @@ const OnePageQuizPage = () => {
         }
       }
     }
+
+    handleBadge();
+    const apiData = { ...statistics, examId: 1 };
+    delete apiData.retry;
+    await storeResult(apiData);
 
     dispatch({ type: QuizReducerActions.SET_SUBMIT_TRUE });
     window.document.querySelector(".md-typeset h1").style = "display: none;";
