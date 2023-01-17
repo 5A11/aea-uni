@@ -1,5 +1,6 @@
 import React from "react";
 import { useLoaderData } from "react-router-dom";
+import { getBadge } from "../utils/get-badge";
 
 const TableHeaderItem = ({ label }) => {
   return (
@@ -18,19 +19,21 @@ const TableItem = ({ children }) => {
 };
 
 const BadgeImage = ({ src, alt }) => {
+  const imgUrl = getBadge(src);
+
+  if (imgUrl === "") return <></>;
+
   return (
     <img
-      src={src}
+      src={imgUrl}
       alt={`${alt} badge`}
-      className="w-8 h-8 rounded-full border-2 border-blueGray-50 shadow -m-1"
+      className="w-8 h-8 rounded-full shadow -m-1"
     />
   );
 };
 
 const LeaderBoard = () => {
   const leaderBoardData = useLoaderData();
-
-  console.log(`===leaderBoardData===`, leaderBoardData);
 
   return (
     <div className="block w-full overflow-x-auto w-full">
@@ -51,7 +54,7 @@ const LeaderBoard = () => {
               <TableItem>
                 <div className="flex justify-center">
                   {item.badges.map((badge, key) => (
-                    <BadgeImage src={badge} key={key} />
+                    <BadgeImage src={badge} alt={badge} key={key} />
                   ))}
                 </div>
               </TableItem>
