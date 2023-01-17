@@ -55,6 +55,10 @@ const Exam = () => {
   }, [walletAddress]);
 
   useEffect(() => {
+    setWalletAddress(JSON.parse(window.localStorage.getItem("walletAddress")));
+  }, []);
+
+  useEffect(() => {
     watchAnyObject(
       window.localStorage,
       ["setItem", "getItem", "removeItem"],

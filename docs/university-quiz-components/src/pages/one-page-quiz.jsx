@@ -141,10 +141,10 @@ const OnePageQuizPage = () => {
       }
     }
 
-    handleBadge();
-    const apiData = { ...statistics, examId: 1 };
-    delete apiData.retry;
-    await storeResult(apiData);
+    // handleBadge();
+    // const apiData = { ...statistics, examId: 1 };
+    // delete apiData.retry;
+    // await storeResult(apiData);
 
     dispatch({ type: QuizReducerActions.SET_SUBMIT_TRUE });
     window.document.querySelector(".md-typeset h1").style = "display: none;";
@@ -220,6 +220,16 @@ const OnePageQuizPage = () => {
 
   useEffect(() => {
     if (isSubmitted) {
+      handleBadge();
+      const apiData = { ...statistics, examId: 1 };
+      delete apiData.retry;
+
+      const storeData = async () => {
+        await storeResult(apiData);
+      };
+
+      storeData();
+
       navigate(`/university/exam/result`, {
         state: {
           data: state,
