@@ -1,4 +1,5 @@
 import React from "react";
+import { useLoaderData } from "react-router-dom";
 
 const TableHeaderItem = ({ label }) => {
   return (
@@ -16,17 +17,21 @@ const TableItem = ({ children }) => {
   );
 };
 
-const BadgeImage = ({ src }) => {
+const BadgeImage = ({ src, alt }) => {
   return (
     <img
       src={src}
-      alt="badge"
+      alt={`${alt} badge`}
       className="w-8 h-8 rounded-full border-2 border-blueGray-50 shadow -m-1"
     />
   );
 };
 
 const LeaderBoard = () => {
+  const leaderBoardData = useLoaderData();
+
+  console.log(`===leaderBoardData===`, leaderBoardData);
+
   return (
     <div className="block w-full overflow-x-auto w-full">
       <table className="items-center w-full bg-transparent border-collapse w-full text-center">
@@ -38,48 +43,21 @@ const LeaderBoard = () => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <TableItem>
-              <p>sdlk4sdf44kllsda3454a4354</p>
-            </TableItem>
-            <TableItem>
-              <div className="flex justify-center">
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-1-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-2-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-3-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-4-470x470.png" />
-              </div>
-            </TableItem>
-            <TableItem>300</TableItem>
-          </tr>
-          <tr>
-            <TableItem>
-              <p>sdlk4sdf44kllsda3454a4354</p>
-            </TableItem>
-            <TableItem>
-              <div className="flex justify-center">
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-1-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-2-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-3-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-4-470x470.png" />
-              </div>
-            </TableItem>
-            <TableItem>300</TableItem>
-          </tr>
-          <tr>
-            <TableItem>
-              <p>sdlk4sdf44kllsda3454a4354</p>
-            </TableItem>
-            <TableItem>
-              <div className="flex justify-center">
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-1-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-2-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-3-800x800.jpg" />
-                <BadgeImage src="https://demos.creative-tim.com/notus-js/assets/img/team-4-470x470.png" />
-              </div>
-            </TableItem>
-            <TableItem>300</TableItem>
-          </tr>
+          {leaderBoardData?.data.map((item) => (
+            <tr key={item.walletAddress}>
+              <TableItem>
+                <p>{item.walletAddress}</p>
+              </TableItem>
+              <TableItem>
+                <div className="flex justify-center">
+                  {item.badges.map((badge, key) => (
+                    <BadgeImage src={badge} key={key} />
+                  ))}
+                </div>
+              </TableItem>
+              <TableItem>{item.score}</TableItem>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
